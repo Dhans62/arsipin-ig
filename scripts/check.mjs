@@ -77,8 +77,38 @@ for (const [file, text] of [
   }
 }
 
+const androidWorkflow = await readFile(join(root, ".github/workflows/android.yml"), "utf8");
+if (!/android-actions\/setup-android@v4\b/.test(androidWorkflow)) {
+  failures.push("Workflow Android harus memakai android-actions/setup-android@v4.");
+}
+if (/android-actions\/setup-android@v[0-3]\b/.test(androidWorkflow)) {
+  failures.push("setup-android v3 atau lebih lama tidak boleh kembali; default-nya meminta paket legacy tools.");
+}
+const packagesMatch = androidWorkflow.match(/packages:\s*["']([^"']+)["']/);
+if (!packagesMatch) {
+  failures.push("Workflow Android harus memasang paket SDK secara eksplisit.");
+} else {
+  const packages = packagesMatch[1].trim().split(/\s+/);
+  for (const requiredPackage of ["platform-tools", "platforms;android-37.0", "build-tools;36.0.0"]) {
+    if (!packages.includes(requiredPackage)) {
+      failures.push(`Paket SDK wajib belum dipasang eksplisit: ${requiredPackage}`);
+    }
+  }
+  if (packages.includes("tools")) {
+    failures.push("Paket legacy tools tidak boleh diminta lagi oleh workflow Android.");
+  }
+}
+for (const [needle, message] of [
+  ["workflow_dispatch:", "Workflow Android harus tetap bisa dijalankan manual."],
+  ['tags: ["v*"]', "Workflow Android harus tetap jalan pada tag v*."],
+  ["actions/upload-artifact@v4", "Workflow Android harus tetap mengunggah artifact APK."],
+  ["softprops/action-gh-release@v2", "Workflow Android harus tetap melampirkan APK ke GitHub Release pada tag."],
+]) {
+  if (!androidWorkflow.includes(needle)) failures.push(message);
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
 }
-console.log(`Pemeriksaan dasar lolos: ${required.length} file wajib ada, tanpa emoji, tanpa proxy publik, tanpa chip parsing, tanpa highlight biru bawaan.`);
+console.log(`Pemeriksaan dasar lolos: ${required.length} file wajib ada, tanpa emoji, tanpa proxy publik, tanpa chip parsing, tanpa highlight biru bawaan, workflow Android aman.`);

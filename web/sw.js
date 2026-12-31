@@ -1,4 +1,4 @@
-const CACHE = "arsipin-ig-v0.1.0-alpha.2";
+const CACHE = "arsipin-ig-v0.1.0-alpha.3";
 const SHELL = [
   ".", "index.html", "styles.css", "app.js", "manifest.webmanifest",
   "js/core.js", "js/profile-parser.js", "js/adapter.js", "js/sample-data.js",

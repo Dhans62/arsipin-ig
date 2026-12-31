@@ -21,7 +21,13 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
+      # v4 tidak lagi meminta paket legacy 'tools' yang sudah tidak disediakan Google.
+      # Platform 37.0 mengikuti compile/target SDK proyek; Build Tools 36.0.0 adalah
+      # versi default/minimum AGP 9.4. Dipasang eksplisit agar build tidak bergantung
+      # pada isi runner atau unduhan komponen diam-diam oleh Gradle.
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-37.0 build-tools;36.0.0"
       - run: npm ci
       - name: Siapkan proyek Android
         shell: bash

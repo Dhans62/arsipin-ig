@@ -1,6 +1,6 @@
 # Rencana Arsipin IG
 
-Status: 0.1.0-alpha.2; web pendamping sudah live di GitHub Pages dan Check hijau, APK belum teruji live.
+Status: 0.1.0-alpha.3; UI alpha.2 sudah live di GitHub Pages dan menurut Dimas sudah fix, Check hijau, alpha.3 fokus memperbaiki build APK, APK belum teruji live.
 Tanggal: 2026-12-31
 
 ## Tujuan
@@ -197,7 +197,7 @@ Selesai bersyarat pada 2026-12-31. Laporan lengkap ada di `docs/FASE-0.md`.
 
 ### Fase 1 - UI, web pendamping, dan fondasi APK
 
-Dibangun pada 0.1.0-alpha.1: UI Arsip Foto, web pendamping dengan data contoh berlabel, riwayat lokal, favorit, ekspor/impor, bio inspector, kelengkapan data, jejak perubahan, parser fixture lokal, adapter CapacitorHttp, workflow Pages/Check/Android, dan paket source siap push. Web sudah live di GitHub Pages dan Check hijau. Pada 0.1.0-alpha.2 chip parsing dihapus, skala mobile dirapikan, highlight biru bawaan browser dihapus, dan jarak stempel/status diperbaiki. APK belum dibangun/dites live di HP fisik.
+Dibangun pada 0.1.0-alpha.1: UI Arsip Foto, web pendamping dengan data contoh berlabel, riwayat lokal, favorit, ekspor/impor, bio inspector, kelengkapan data, jejak perubahan, parser fixture lokal, adapter CapacitorHttp, workflow Pages/Check/Android, dan paket source siap push. Web sudah live di GitHub Pages dan Check hijau. Pada 0.1.0-alpha.2 chip parsing dihapus, skala mobile dirapikan, highlight biru bawaan browser dihapus, dan jarak stempel/status diperbaiki. Build APK pertama gagal sebelum Gradle di `android-actions/setup-android@v3` karena default-nya meminta paket legacy `tools` yang sudah tidak disediakan Google. Pada 0.1.0-alpha.3 workflow memakai setup-android v4 dengan paket eksplisit `platform-tools`, `platforms;android-37.0`, dan `build-tools;36.0.0`. APK belum dibangun/dites live di HP fisik sampai Actions dijalankan lagi.
 
 ### Fase 2 - Adapter data
 

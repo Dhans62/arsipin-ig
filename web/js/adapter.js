@@ -6,7 +6,7 @@
 import { profileUrl } from "./core.js";
 import { parseProfileHtml } from "./profile-parser.js";
 
-export const USER_AGENT = "ArsipinIG/0.1.0-alpha.2 (public profile check; no login)";
+export const USER_AGENT = "ArsipinIG/0.1.0-alpha.3 (public profile check; no login)";
 export const CACHE_TTL_MS = 20 * 60 * 1000;
 export const DEFAULT_COOLDOWN_MS = 5 * 60 * 1000;
 

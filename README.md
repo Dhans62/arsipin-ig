@@ -2,7 +2,7 @@
 
 Cek profil publik Instagram dari username atau link akun, simpan sebagai kartu arsip.
 
-Arsipin IG hanya memproses akun publik, tanpa login, cookie, email, password, atau token. Akun private hanya ditampilkan statusnya. Versi yang sedang disiapkan adalah `0.1.0-alpha.2`.
+Arsipin IG hanya memproses akun publik, tanpa login, cookie, email, password, atau token. Akun private hanya ditampilkan statusnya. Versi yang sedang disiapkan adalah `0.1.0-alpha.3`.
 
 ## Dua versi, satu UI
 
@@ -24,6 +24,13 @@ Arsipin IG hanya memproses akun publik, tanpa login, cookie, email, password, at
 - Ikon SVG saja, tanpa emoji.
 
 Kategori akun dan umur akun tidak ditampilkan karena belum terbukti tersedia dari info publik pada Fase 0. Lihat [docs/FASE-0.md](docs/FASE-0.md) dan [docs/RENCANA.md](docs/RENCANA.md).
+
+## Perubahan 0.1.0-alpha.3
+
+- UI 0.1.0-alpha.2 sudah live di GitHub Pages dan menurut Dimas sudah fix.
+- Workflow Android diperbaiki dari `android-actions/setup-android@v3` ke `v4`, karena default v3 meminta paket legacy `tools` yang sudah tidak disediakan Google dan membuat `sdkmanager` gagal sebelum build dimulai.
+- Paket SDK dipasang eksplisit: `platform-tools`, `platforms;android-37.0`, dan `build-tools;36.0.0` sesuai compile/target SDK 37 dan AGP 9.4.1.
+- Perilaku data tidak berubah: web Pages tetap pendamping tanpa data Instagram langsung karena CORS; cek penuh tetap di APK.
 
 ## Perubahan 0.1.0-alpha.2
 
