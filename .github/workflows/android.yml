@@ -39,7 +39,7 @@ jobs:
           fi
       - name: Bangun APK debug
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: bash ./gradlew assembleDebug
       - name: Siapkan nama APK
         shell: bash
         run: |
