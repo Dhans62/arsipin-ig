@@ -41,7 +41,7 @@ Kategori akun dan umur akun tidak ditampilkan karena belum terbukti tersedia dar
 
 ## Menjalankan web lokal
 
-Butuh Node.js 22 atau lebih baru untuk tes. Webnya sendiri vanilla HTML/CSS/JS tanpa build step.
+Butuh Node.js 24 atau lebih baru untuk tes. Webnya sendiri vanilla HTML/CSS/JS tanpa build step.
 
 ```bash
 npm ci
