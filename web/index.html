@@ -43,7 +43,7 @@
     </div>
     <div class="topbar-meta">
       <span class="index-label" id="platformLabel">WEB PENDAMPING</span>
-      <span class="index-label">v0.1.0-alpha.1</span>
+      <span class="index-label">v0.1.0-alpha.2</span>
     </div>
   </header>
 
@@ -60,16 +60,16 @@
           <svg class="input-icon" aria-hidden="true"><use href="#i-at"/></svg>
           <input id="profileInput" name="profile" type="text" inputmode="url"
                  autocomplete="off" autocapitalize="none" spellcheck="false"
-                 placeholder="username atau instagram.com/username">
+                 placeholder="username atau link akun" aria-describedby="inputError">
+          <span class="input-valid" id="inputValid" hidden aria-hidden="true"><svg><use href="#i-check"/></svg></span>
         </div>
-        <p class="parsed-chip" id="parsedChip" hidden></p>
         <p class="field-error" id="inputError" role="alert" hidden></p>
 
         <label class="toggle-row">
           <input type="checkbox" id="sampleMode">
           <span>
             <strong>Mode data contoh</strong>
-            <small>Untuk mencoba kartu, riwayat, ekspor, dan jejak perubahan tanpa jaringan. Hasilnya selalu berlabel DATA CONTOH.</small>
+            <small>Coba kartu dan riwayat tanpa jaringan. Hasil berlabel DATA CONTOH.</small>
           </span>
         </label>
 

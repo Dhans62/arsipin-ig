@@ -2,7 +2,7 @@
 
 Cek profil publik Instagram dari username atau link akun, simpan sebagai kartu arsip.
 
-Arsipin IG hanya memproses akun publik, tanpa login, cookie, email, password, atau token. Akun private hanya ditampilkan statusnya. Versi yang sedang disiapkan adalah `0.1.0-alpha.1`.
+Arsipin IG hanya memproses akun publik, tanpa login, cookie, email, password, atau token. Akun private hanya ditampilkan statusnya. Versi yang sedang disiapkan adalah `0.1.0-alpha.2`.
 
 ## Dua versi, satu UI
 
@@ -24,6 +24,13 @@ Arsipin IG hanya memproses akun publik, tanpa login, cookie, email, password, at
 - Ikon SVG saja, tanpa emoji.
 
 Kategori akun dan umur akun tidak ditampilkan karena belum terbukti tersedia dari info publik pada Fase 0. Lihat [docs/FASE-0.md](docs/FASE-0.md) dan [docs/RENCANA.md](docs/RENCANA.md).
+
+## Perubahan 0.1.0-alpha.2
+
+- Chip username/link hasil parsing dihapus dari UI; input mulai kosong dan hanya menampilkan ikon centang kecil bila valid.
+- Skala elemen dan teks mobile dirapikan agar proporsional di layar 320-430px tanpa overflow horizontal.
+- Highlight biru bawaan browser saat elemen diketuk dihapus dan diganti umpan balik tekan sesuai tema.
+- Jarak stempel/status kartu dirapikan agar tidak terpotong di tepi panel.
 
 ## Menjalankan web lokal
 

@@ -13,7 +13,7 @@ const checker = native ? createProfileChecker({ fetchProfileHtml: fetchProfileHt
 
 const els = Object.fromEntries(
   [
-    "platformLabel", "webNotice", "searchForm", "profileInput", "parsedChip", "inputError",
+    "platformLabel", "webNotice", "searchForm", "profileInput", "inputValid", "inputError",
     "sampleMode", "checkButton", "openProfileButton", "resultRegion", "historySearch",
     "historyList", "historySummary", "exportJsonButton", "exportCsvButton", "importButton",
     "importFile", "clearHistoryButton", "themeSetting", "animationSetting",
@@ -329,21 +329,17 @@ function renderHistory() {
   }
 }
 
-function updateParsedChip() {
+function validateProfileInput() {
   const parsed = parseProfileInput(els.profileInput.value);
-  if (parsed.ok) {
-    els.parsedChip.hidden = false;
-    els.parsedChip.textContent = `@${parsed.username} - ${profileUrl(parsed.username)}`;
-    els.inputError.hidden = true;
-  } else {
-    els.parsedChip.hidden = true;
-  }
+  els.inputValid.hidden = !parsed.ok;
+  els.profileInput.setAttribute("aria-invalid", parsed.ok || !els.profileInput.value.trim() ? "false" : "true");
+  if (parsed.ok || !els.profileInput.value.trim()) els.inputError.hidden = true;
   return parsed;
 }
 
 async function handleCheck(event) {
   event.preventDefault();
-  const parsed = updateParsedChip();
+  const parsed = validateProfileInput();
   if (!parsed.ok) {
     els.inputError.textContent = parsed.message;
     els.inputError.hidden = false;
@@ -394,9 +390,9 @@ function download(filename, text, type) {
 }
 
 els.searchForm.addEventListener("submit", handleCheck);
-els.profileInput.addEventListener("input", updateParsedChip);
+els.profileInput.addEventListener("input", validateProfileInput);
 els.openProfileButton.addEventListener("click", () => {
-  const parsed = updateParsedChip();
+  const parsed = validateProfileInput();
   if (!parsed.ok) {
     els.inputError.textContent = parsed.message;
     els.inputError.hidden = false;
@@ -447,9 +443,9 @@ document.addEventListener("paste", (event) => {
   if (!parsed.ok) return;
   event.preventDefault();
   els.profileInput.value = text.trim();
-  updateParsedChip();
+  validateProfileInput();
   els.profileInput.focus();
-  toast(`Link dikenali sebagai @${parsed.username}.`);
+  toast("Link akun dikenali.");
 });
 
 if (native) {

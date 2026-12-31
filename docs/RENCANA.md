@@ -1,6 +1,6 @@
 # Rencana Arsipin IG
 
-Status: Fase 1 alpha dibangun sebagai 0.1.0-alpha.1; belum dipush dan APK belum teruji live.
+Status: 0.1.0-alpha.2; web pendamping sudah live di GitHub Pages dan Check hijau, APK belum teruji live.
 Tanggal: 2026-12-31
 
 ## Tujuan
@@ -142,7 +142,7 @@ Alternatif Papan Informasi Stasiun dan Struk Thermal tidak dipakai sebagai tema 
 
 Default website adalah animasi ringan: transisi pendek, scan halus, stempel, odometer, dan gerak elemen riwayat. Efek berat seperti parallax besar, blur bergerak, atau animasi latar terus-menerus tidak dipakai. Ikon dan gambar menjadi sumber kehidupan visual, bukan emoji.
 
-- Input username/link berubah bentuk saat link dikenali, dengan chip username hasil parsing.
+- Input username/link hanya menampilkan ikon centang kecil saat valid, tanpa chip username/link hasil parsing.
 - Saat cek berjalan: garis scan melewati bingkai foto, nomor indeks bergerak, dan status proses tampil seperti label arsip.
 - Hasil masuk bertahap: foto terungkap, nama/bio muncul per baris, angka follower/following/post bergerak seperti odometer, lalu stempel status menghantam ringan dengan rotasi kecil.
 - Kartu hasil punya tilt dan parallax sangat tipis mengikuti pointer di desktop; di sentuh diganti umpan balik tekan yang jelas.
@@ -197,7 +197,7 @@ Selesai bersyarat pada 2026-12-31. Laporan lengkap ada di `docs/FASE-0.md`.
 
 ### Fase 1 - UI, web pendamping, dan fondasi APK
 
-Dibangun pada 0.1.0-alpha.1: UI Arsip Foto, web pendamping dengan data contoh berlabel, riwayat lokal, favorit, ekspor/impor, bio inspector, kelengkapan data, jejak perubahan, parser fixture lokal, adapter CapacitorHttp, workflow Pages/Check/Android, dan paket source siap push. Belum dipush ke GitHub dan APK belum dibangun/dites live di HP fisik.
+Dibangun pada 0.1.0-alpha.1: UI Arsip Foto, web pendamping dengan data contoh berlabel, riwayat lokal, favorit, ekspor/impor, bio inspector, kelengkapan data, jejak perubahan, parser fixture lokal, adapter CapacitorHttp, workflow Pages/Check/Android, dan paket source siap push. Web sudah live di GitHub Pages dan Check hijau. Pada 0.1.0-alpha.2 chip parsing dihapus, skala mobile dirapikan, highlight biru bawaan browser dihapus, dan jarak stempel/status diperbaiki. APK belum dibangun/dites live di HP fisik.
 
 ### Fase 2 - Adapter data
 
@@ -241,4 +241,4 @@ Sudah diputuskan Dimas pada 2026-12-31:
 Masih dibutuhkan:
 
 1. Satu uji terkontrol klasifikasi akun private memakai username yang diketahui Dimas, hanya memeriksa status.
-2. Username GitHub Dimas untuk membuat repo publik `arsipin-ig` dan mengaktifkan GitHub Pages/Actions.
+2. Hasil workflow Android APK dan tes APK satu akun publik di HP fisik.
