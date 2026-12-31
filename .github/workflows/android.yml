@@ -1,0 +1,53 @@
+name: Android APK
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - name: Siapkan proyek Android
+        shell: bash
+        run: |
+          if [ -d android ]; then
+            npx cap sync android
+          else
+            npx cap add android
+          fi
+      - name: Bangun APK debug
+        working-directory: android
+        run: ./gradlew assembleDebug
+      - name: Siapkan nama APK
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/arsipin-ig-${GITHUB_REF_NAME:-manual}-debug.apk"
+          ls -lh dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arsipin-ig-debug-apk
+          path: dist/*.apk
+          if-no-files-found: error
+      - name: Lampirkan ke GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.apk
+          generate_release_notes: true

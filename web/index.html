@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="id" data-theme="auto" data-animation="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Arsipin IG: cek profil publik Instagram dari username atau link akun, simpan sebagai kartu arsip. Tanpa login, cookie, email, atau password.">
+  <meta name="theme-color" content="#f3efe4">
+  <title>Arsipin IG - Kartu Arsip Profil Publik</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M3 5h18v4H3zM5 9v10h14V9M9 13h6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 7 3 3H7l3-3zM12 14v7"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m0 0 5 5m-5-5-5 5M4 21h16"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8M5 5h6M5 5v14h14v-6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.6 6.8-3.2M8.6 13.4l6.8 3.2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19zM12 10v4M12 17.5v.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+    <symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9 3 7 21M17 3l-2 18M4 8h17M3 16h17"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path d="m12 2 2.4 2.1 3.1-.5 1 3 3 1-.5 3.1L23 13l-2 2.3.5 3.1-3 1-1 3-3.1-.5L12 24l-2.4-2.1-3.1.5-1-3-3-1 .5-3.1L1 13l2-2.3L2.5 7.6l3-1 1-3 3.1.5z" transform="scale(.92) translate(1 0)"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg><use href="#i-archive"/></svg></span>
+      <div>
+        <h1>Arsipin IG</h1>
+        <p>Cek profil publik, simpan sebagai kartu arsip.</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="index-label" id="platformLabel">WEB PENDAMPING</span>
+      <span class="index-label">v0.1.0-alpha.1</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel search-panel" aria-labelledby="searchTitle">
+      <div class="panel-head">
+        <span class="index-label">Indeks / 01</span>
+        <h2 id="searchTitle">Cari akun publik</h2>
+      </div>
+
+      <form id="searchForm" novalidate>
+        <label class="field-label" for="profileInput">Username atau link akun</label>
+        <div class="input-row">
+          <svg class="input-icon" aria-hidden="true"><use href="#i-at"/></svg>
+          <input id="profileInput" name="profile" type="text" inputmode="url"
+                 autocomplete="off" autocapitalize="none" spellcheck="false"
+                 placeholder="username atau instagram.com/username">
+        </div>
+        <p class="parsed-chip" id="parsedChip" hidden></p>
+        <p class="field-error" id="inputError" role="alert" hidden></p>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="sampleMode">
+          <span>
+            <strong>Mode data contoh</strong>
+            <small>Untuk mencoba kartu, riwayat, ekspor, dan jejak perubahan tanpa jaringan. Hasilnya selalu berlabel DATA CONTOH.</small>
+          </span>
+        </label>
+
+        <div class="button-row">
+          <button class="btn primary" id="checkButton" type="submit">
+            <svg aria-hidden="true"><use href="#i-search"/></svg><span>Cek akun</span>
+          </button>
+          <button class="btn" id="openProfileButton" type="button">
+            <svg aria-hidden="true"><use href="#i-external"/></svg><span>Buka profil</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="notice" id="webNotice">
+        <svg aria-hidden="true"><use href="#i-alert"/></svg>
+        <p><strong>Versi web adalah pendamping.</strong> Cek langsung tidak tersedia di GitHub Pages karena browser terhalang CORS. Pakai APK Arsipin IG untuk cek penuh. Web ini tetap bisa mengelola riwayat lokal, impor/ekspor, dan mode data contoh. Tanpa login, cookie, email, atau password.</p>
+      </div>
+
+      <details class="settings">
+        <summary><svg aria-hidden="true"><use href="#i-settings"/></svg> Pengaturan tampilan</summary>
+        <div class="settings-grid">
+          <label>Tema
+            <select id="themeSetting">
+              <option value="auto">Ikuti perangkat</option>
+              <option value="light">Kertas terang</option>
+              <option value="dark">Darkroom</option>
+            </select>
+          </label>
+          <label>Animasi
+            <select id="animationSetting">
+              <option value="hidup">Hidup</option>
+              <option value="normal">Normal</option>
+              <option value="tenang">Tenang</option>
+            </select>
+          </label>
+          <label>Ukuran UI portrait
+            <select id="portraitSizeSetting">
+              <option value="kecil">Kecil</option>
+              <option value="normal">Normal</option>
+              <option value="besar">Besar</option>
+            </select>
+          </label>
+          <label>Ukuran UI landscape
+            <select id="landscapeSizeSetting">
+              <option value="kecil">Kecil</option>
+              <option value="normal">Normal</option>
+              <option value="besar">Besar</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <section class="panel result-panel" aria-labelledby="resultTitle">
+      <div class="panel-head">
+        <span class="index-label">Kartu / 02</span>
+        <h2 id="resultTitle">Kartu arsip</h2>
+      </div>
+      <div id="resultRegion" aria-live="polite"></div>
+    </section>
+
+    <section class="panel history-panel" aria-labelledby="historyTitle">
+      <div class="panel-head">
+        <span class="index-label">Laci / 03</span>
+        <h2 id="historyTitle">Riwayat lokal</h2>
+      </div>
+      <div class="history-tools">
+        <div class="input-row compact">
+          <svg class="input-icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="historySearch" type="search" placeholder="Cari username atau nama" autocomplete="off">
+        </div>
+        <div class="button-row wrap">
+          <button class="btn small" id="exportJsonButton" type="button"><svg aria-hidden="true"><use href="#i-download"/></svg>JSON</button>
+          <button class="btn small" id="exportCsvButton" type="button"><svg aria-hidden="true"><use href="#i-download"/></svg>CSV</button>
+          <button class="btn small" id="importButton" type="button"><svg aria-hidden="true"><use href="#i-upload"/></svg>Impor</button>
+          <button class="btn small danger" id="clearHistoryButton" type="button"><svg aria-hidden="true"><use href="#i-trash"/></svg>Hapus semua</button>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+      <p class="history-summary" id="historySummary"></p>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Arsipin IG hanya memproses akun publik, satu cek per tindakan pengguna. Tidak berafiliasi dengan Instagram atau Meta. Riwayat tersimpan lokal di perangkat ini.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
